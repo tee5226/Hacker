@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050906">
+<title>System Diagnostics</title>
+<style>
+:root{--green:#50ff91;--dim:#8bc9a1;--red:#ff4545;--bg:#050906}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102719 0,#050906 55%);color:var(--green);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh;padding:18px;display:flex;align-items:center;justify-content:center}.shell{width:min(760px,100%);border:1px solid #23653b;border-radius:14px;background:#050b07ed;box-shadow:0 0 35px #1aff6520;overflow:hidden}.top{padding:14px 17px;border-bottom:1px solid #1b482c;display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-weight:800;letter-spacing:1.4px}.pill{border:1px solid #237b42;color:var(--green);padding:3px 8px;border-radius:20px;font-size:11px}.body{padding:20px}.eyebrow{color:#83ad91;font-size:11px;letter-spacing:2px}.headline{font-size:clamp(22px,5vw,34px);font-weight:900;margin:5px 0 18px;letter-spacing:1px}.log{height:245px;overflow:hidden;border:1px solid #173c25;background:#020503;padding:13px;color:#a8e8bb;font-size:12px;line-height:1.7;white-space:pre-wrap}.line{display:block}.muted{color:#548365}.progressrow{display:flex;justify-content:space-between;margin:17px 0 7px;font-size:12px}.track{height:12px;background:#14251a;border:1px solid #285238;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#1ab85b,#9affb9);box-shadow:0 0 12px #50ff91;transition:width .45s}.status{margin-top:9px;color:#8bc9a1;font-size:11px;min-height:18px}.warning{display:none;margin-top:18px;border:1px solid #8b2929;background:#260909;padding:14px;color:#ff7777;text-align:center;animation:pulse 1s infinite}.warning strong{display:block;font-size:18px;letter-spacing:1px}.reveal{display:none;text-align:center;padding:28px 12px 12px}.reveal h1{font-size:clamp(27px,7vw,46px);line-height:1.1;color:var(--green);text-shadow:0 0 18px #50ff91aa;margin:0 0 12px}.reveal p{color:#c3f4d1}.btn{margin-top:15px;background:#12351f;border:1px solid #50ff91;color:#baffce;padding:11px 18px;border-radius:7px;font:inherit;cursor:pointer}.foot{border-top:1px solid #173c25;padding:10px 17px;color:#527b60;font-size:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}@keyframes pulse{50%{box-shadow:0 0 18px #ff252555}}.scan{color:#50ff91}
+</style></head>
+<body><main class="shell"><header class="top"><div class="brand">▣ BLACKBOX // DIAGNOSTICS</div><div class="pill">● SESSION ACTIVE</div></header><section class="body" id="main"><div class="eyebrow">SECURE REMOTE CONSOLE / BUILD 4.2.1</div><div class="headline">DEVICE SECURITY AUDIT</div><div class="log" id="log" aria-live="polite"><span class="muted">Establishing secure session...</span></div><div class="progressrow"><span id="stage">INITIALIZING</span><strong id="pct">0%</strong></div><div class="track"><div class="bar" id="bar"></div></div><div class="status" id="status">Please keep this page open while diagnostics run.</div><div class="warning" id="warning"><strong>⚠ UNAUTHORIZED ACCESS DETECTED</strong>Finalizing system report...</div></section><section class="reveal" id="reveal"><div class="eyebrow">SESSION COMPLETE</div><h1>YOU JUST GOT<br> N F C ’ D.</h1><p>Relax. Nothing was accessed, downloaded, or changed.</p><p class="scan">Your phone is fine. Your gullibility, however, is under review.</p><div style="color:#83ad91;font-size:12px">— A PRANK BY TYLER —</div><button class="btn" onclick="location.reload()">RUN IT AGAIN</button></section><footer class="foot"><span>LOCAL SIMULATION // NO DEVICE ACCESS</span><span>TRACE: 0xFAKE</span></footer></main>
+<script>
+const messages=[
+'[00:00:01] Opening encrypted handshake...',
+'[00:00:02] Remote endpoint detected: MOBILE DEVICE',
+'[00:00:03] Enumerating device configuration...',
+'[00:00:04] Checking security perimeter ........ OK',
+'[00:00:05] Mapping network interfaces .......... OK',
+'[00:00:06] Attempting privilege escalation...',
+'[00:00:07] Security layer response: ACCESS DENIED',
+'[00:00:08] Retrying with alternate protocol...',
+'[00:00:09] Firewall status: VERY IMPRESSED',
+'[00:00:10] Locating top-secret snack inventory...',
+'[00:00:11] Extracting highly confidential memes...',
+'[00:00:12] Uploading report to absolutely nowhere...',
+'[00:00:13] Final integrity check ............... OK'
+];
+const log=document.getElementById('log'),bar=document.getElementById('bar'),pct=document.getElementById('pct'),stage=document.getElementById('stage'),status=document.getElementById('status');
+let i=0;function addLine(s){const el=document.createElement('span');el.className='line';el.textContent='> '+s;log.appendChild(el);log.scrollTop=log.scrollHeight;}
+const stages=[['INITIALIZING',8],['DEVICE DISCOVERY',22],['SECURITY ANALYSIS',39],['BYPASS SIMULATION',61],['DATA EXTRACTION SIMULATION',82],['FINALIZING',96]];
+function tick(){if(i<messages.length){addLine(messages[i]);let n=Math.min(96,Math.round((i+1)/messages.length*96));bar.style.width=n+'%';pct.textContent=n+'%';let s=stages.findLast(x=>n>=x[1])||stages[0];stage.textContent=s[0];status.textContent=['Analyzing response patterns...','Checking simulated access vectors...','Compiling fictional diagnostic results...'][i%3];i++;setTimeout(tick,850+Math.random()*550)}else{document.getElementById('warning').style.display='block';setTimeout(()=>{document.getElementById('main').style.display='none';document.getElementById('reveal').style.display='block';},2600)}}
+setTimeout(tick,900);
+</script></body></html>
